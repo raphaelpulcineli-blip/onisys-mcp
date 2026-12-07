@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: onisys-mcp
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python server.py
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: ONISYS_USUARIO
+        sync: false
+      - key: ONISYS_TOKEN
+        sync: false
+      - key: MCP_SECRET
+        generateValue: true
