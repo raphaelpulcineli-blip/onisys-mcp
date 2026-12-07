@@ -8,6 +8,8 @@ services:
     envVars:
       - key: PYTHON_VERSION
         value: 3.12.7
+      - key: ONISYS_USER
+        sync: false
       - key: ONISYS_TOKEN
         sync: false
       - key: MCP_SECRET

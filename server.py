@@ -4,7 +4,7 @@ Servidor MCP para a API Onisys (somente leitura).
 Expõe as consultas da API como ferramentas que o Claude pode usar.
 Credenciais ficam em variáveis de ambiente, nunca no código:
 
-  ONISYS_USUARIO   usuário da API Onisys (opcional)
+  ONISYS_USER      usuário da API Onisys (obrigatório; ONISYS_USUARIO também é aceito)
   ONISYS_TOKEN     token da API Onisys
   MCP_SECRET       senha que o Claude envia para acessar ESTE servidor
   PORT             porta (o serviço de hospedagem costuma definir sozinho)
@@ -19,8 +19,12 @@ from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.responses import JSONResponse
 
 BASE_URL = "https://api-clientes.onisys.com.br"
-USUARIO = os.environ.get("ONISYS_USUARIO", "").strip()  # opcional
-TOKEN = os.environ["ONISYS_TOKEN"]
+# A API Onisys exige os dois, como parâmetros na URL: ?usuario=...&token=...
+# Sem o usuário ela responde 401 "Usuário/Token não informado".
+USUARIO = (
+    os.environ.get("ONISYS_USER") or os.environ.get("ONISYS_USUARIO") or ""
+).strip()
+TOKEN = os.environ["ONISYS_TOKEN"].strip()
 MCP_SECRET = os.environ["MCP_SECRET"]
 
 mcp = FastMCP("Onisys", host="0.0.0.0", stateless_http=True)
@@ -29,8 +33,12 @@ mcp = FastMCP("Onisys", host="0.0.0.0", stateless_http=True)
 async def chamar_api(caminho: str, **params) -> dict | list | str:
     """Faz um GET na API Onisys, já com usuario e token."""
     query = {k: v for k, v in params.items() if v is not None and v != ""}
-    if USUARIO:
-        query["usuario"] = USUARIO
+    if not USUARIO:
+        return (
+            "Configuração incompleta: defina a variável de ambiente ONISYS_USER "
+            "com o usuário da API Onisys."
+        )
+    query["usuario"] = USUARIO
     query["token"] = TOKEN
     async with httpx.AsyncClient(base_url=BASE_URL, timeout=60) as client:
         resp = await client.get(caminho, params=query)

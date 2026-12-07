@@ -11,12 +11,12 @@ Precisa de Python 3.10 ou mais novo.
 pip install -r requirements.txt
 
 # Linux / Mac
-export ONISYS_USUARIO="seu_usuario"
+export ONISYS_USER="seu_usuario"
 export ONISYS_TOKEN="seu_token"
 export MCP_SECRET="invente-uma-senha-longa-aqui"
 
 # Windows (PowerShell)
-# $env:ONISYS_USUARIO="seu_usuario"
+# $env:ONISYS_USER="seu_usuario"
 # $env:ONISYS_TOKEN="seu_token"
 # $env:MCP_SECRET="invente-uma-senha-longa-aqui"
 
@@ -44,7 +44,7 @@ precisa de um endereço HTTPS público. Exemplo com o Render (render.com):
 2. No Render: New → Web Service → escolha o repositório.
 3. Build command: `pip install -r requirements.txt`
 4. Start command: `python server.py`
-5. Em Environment, cadastre `ONISYS_USUARIO`, `ONISYS_TOKEN` e `MCP_SECRET`.
+5. Em Environment, cadastre `ONISYS_USER`, `ONISYS_TOKEN` e `MCP_SECRET`.
 6. Depois do deploy, o endereço fica parecido com
    `https://onisys-mcp.onrender.com/mcp`.
 
